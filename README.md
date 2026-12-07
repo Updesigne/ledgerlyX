@@ -479,7 +479,13 @@ ledgerly/
 ```
 
 ---
-
+ 
+## Team
+ 
+**Led by [Your Name]** - Software Engineer from Polytechnic Bamenda with a passion for blockchain technology and financial innovation. The vision for Ledgerly stems from firsthand experience with traditional trade finance inefficiencies and a drive to build decentralized solutions that empower small businesses and democratize financial access.
+ 
+---
+ 
 ## License
 
 Ledgerly is licensed under the MIT License. See [LICENSE](LICENSE) for details.
