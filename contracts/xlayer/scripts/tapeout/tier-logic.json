@@ -1,0 +1,536 @@
+{
+  "name": "Ledgerly TierLogic v1",
+  "description": "Exact 6-input / 3-output replacement for OpenGate TierLogic v1. Output tier is min(7, amountBucket + daysBucket + buyerStatus).",
+  "tap": 2,
+  "nIn": 6,
+  "nOut": 3,
+  "nState": 0,
+  "gateCount": 30,
+  "netlistBytes": 210,
+  "netlist": "0x0000000200000400000002000008000000040000080000000900000a0000000b0000060000000b00000c0000000600000c0000000d00000e0000000800000c000000030000050000000300001100000005000011000000120000130000001400000700000014000015000000070000150000001600001700000011000015000000180000100000001a00001a0000001800001a0000001000001a0000001c00001d0000001900001b000000190000190000001e00001e0000000f00000f0000002200001f0000002100001f0000002000001a",
+  "sha256": "0x38ff1d22dbfa5865d60bff3d853b2a6f21f2b73a675af3759d94c0bfc515ce7a",
+  "inputEncoding": {
+    "bits0..1": "amount bucket: 0 <=10m, 1 <=100m, 2 <=1bn, 3 >1bn",
+    "bits2..3": "tenor bucket: 0 <=30d, 1 <=60d, 2 <=90d, 3 >90d",
+    "bits4..5": "buyer status bits, 0..3",
+    "bitOrder": "LSB-first (TAP-02 section 5)"
+  },
+  "outputEncoding": {
+    "bits0..2": "tier 0..7; higher tier = higher advance rate and lower fee",
+    "bitOrder": "LSB-first (TAP-02 section 5)"
+  },
+  "truthTable": [
+    {
+      "inputByte": "0x00",
+      "amountBucket": 0,
+      "daysBucket": 0,
+      "buyerStatus": 0,
+      "tier": 0,
+      "outputByte": "0x00"
+    },
+    {
+      "inputByte": "0x01",
+      "amountBucket": 1,
+      "daysBucket": 0,
+      "buyerStatus": 0,
+      "tier": 1,
+      "outputByte": "0x01"
+    },
+    {
+      "inputByte": "0x02",
+      "amountBucket": 2,
+      "daysBucket": 0,
+      "buyerStatus": 0,
+      "tier": 2,
+      "outputByte": "0x02"
+    },
+    {
+      "inputByte": "0x03",
+      "amountBucket": 3,
+      "daysBucket": 0,
+      "buyerStatus": 0,
+      "tier": 3,
+      "outputByte": "0x03"
+    },
+    {
+      "inputByte": "0x04",
+      "amountBucket": 0,
+      "daysBucket": 1,
+      "buyerStatus": 0,
+      "tier": 1,
+      "outputByte": "0x01"
+    },
+    {
+      "inputByte": "0x05",
+      "amountBucket": 1,
+      "daysBucket": 1,
+      "buyerStatus": 0,
+      "tier": 2,
+      "outputByte": "0x02"
+    },
+    {
+      "inputByte": "0x06",
+      "amountBucket": 2,
+      "daysBucket": 1,
+      "buyerStatus": 0,
+      "tier": 3,
+      "outputByte": "0x03"
+    },
+    {
+      "inputByte": "0x07",
+      "amountBucket": 3,
+      "daysBucket": 1,
+      "buyerStatus": 0,
+      "tier": 4,
+      "outputByte": "0x04"
+    },
+    {
+      "inputByte": "0x08",
+      "amountBucket": 0,
+      "daysBucket": 2,
+      "buyerStatus": 0,
+      "tier": 2,
+      "outputByte": "0x02"
+    },
+    {
+      "inputByte": "0x09",
+      "amountBucket": 1,
+      "daysBucket": 2,
+      "buyerStatus": 0,
+      "tier": 3,
+      "outputByte": "0x03"
+    },
+    {
+      "inputByte": "0x0a",
+      "amountBucket": 2,
+      "daysBucket": 2,
+      "buyerStatus": 0,
+      "tier": 4,
+      "outputByte": "0x04"
+    },
+    {
+      "inputByte": "0x0b",
+      "amountBucket": 3,
+      "daysBucket": 2,
+      "buyerStatus": 0,
+      "tier": 5,
+      "outputByte": "0x05"
+    },
+    {
+      "inputByte": "0x0c",
+      "amountBucket": 0,
+      "daysBucket": 3,
+      "buyerStatus": 0,
+      "tier": 3,
+      "outputByte": "0x03"
+    },
+    {
+      "inputByte": "0x0d",
+      "amountBucket": 1,
+      "daysBucket": 3,
+      "buyerStatus": 0,
+      "tier": 4,
+      "outputByte": "0x04"
+    },
+    {
+      "inputByte": "0x0e",
+      "amountBucket": 2,
+      "daysBucket": 3,
+      "buyerStatus": 0,
+      "tier": 5,
+      "outputByte": "0x05"
+    },
+    {
+      "inputByte": "0x0f",
+      "amountBucket": 3,
+      "daysBucket": 3,
+      "buyerStatus": 0,
+      "tier": 6,
+      "outputByte": "0x06"
+    },
+    {
+      "inputByte": "0x10",
+      "amountBucket": 0,
+      "daysBucket": 0,
+      "buyerStatus": 1,
+      "tier": 1,
+      "outputByte": "0x01"
+    },
+    {
+      "inputByte": "0x11",
+      "amountBucket": 1,
+      "daysBucket": 0,
+      "buyerStatus": 1,
+      "tier": 2,
+      "outputByte": "0x02"
+    },
+    {
+      "inputByte": "0x12",
+      "amountBucket": 2,
+      "daysBucket": 0,
+      "buyerStatus": 1,
+      "tier": 3,
+      "outputByte": "0x03"
+    },
+    {
+      "inputByte": "0x13",
+      "amountBucket": 3,
+      "daysBucket": 0,
+      "buyerStatus": 1,
+      "tier": 4,
+      "outputByte": "0x04"
+    },
+    {
+      "inputByte": "0x14",
+      "amountBucket": 0,
+      "daysBucket": 1,
+      "buyerStatus": 1,
+      "tier": 2,
+      "outputByte": "0x02"
+    },
+    {
+      "inputByte": "0x15",
+      "amountBucket": 1,
+      "daysBucket": 1,
+      "buyerStatus": 1,
+      "tier": 3,
+      "outputByte": "0x03"
+    },
+    {
+      "inputByte": "0x16",
+      "amountBucket": 2,
+      "daysBucket": 1,
+      "buyerStatus": 1,
+      "tier": 4,
+      "outputByte": "0x04"
+    },
+    {
+      "inputByte": "0x17",
+      "amountBucket": 3,
+      "daysBucket": 1,
+      "buyerStatus": 1,
+      "tier": 5,
+      "outputByte": "0x05"
+    },
+    {
+      "inputByte": "0x18",
+      "amountBucket": 0,
+      "daysBucket": 2,
+      "buyerStatus": 1,
+      "tier": 3,
+      "outputByte": "0x03"
+    },
+    {
+      "inputByte": "0x19",
+      "amountBucket": 1,
+      "daysBucket": 2,
+      "buyerStatus": 1,
+      "tier": 4,
+      "outputByte": "0x04"
+    },
+    {
+      "inputByte": "0x1a",
+      "amountBucket": 2,
+      "daysBucket": 2,
+      "buyerStatus": 1,
+      "tier": 5,
+      "outputByte": "0x05"
+    },
+    {
+      "inputByte": "0x1b",
+      "amountBucket": 3,
+      "daysBucket": 2,
+      "buyerStatus": 1,
+      "tier": 6,
+      "outputByte": "0x06"
+    },
+    {
+      "inputByte": "0x1c",
+      "amountBucket": 0,
+      "daysBucket": 3,
+      "buyerStatus": 1,
+      "tier": 4,
+      "outputByte": "0x04"
+    },
+    {
+      "inputByte": "0x1d",
+      "amountBucket": 1,
+      "daysBucket": 3,
+      "buyerStatus": 1,
+      "tier": 5,
+      "outputByte": "0x05"
+    },
+    {
+      "inputByte": "0x1e",
+      "amountBucket": 2,
+      "daysBucket": 3,
+      "buyerStatus": 1,
+      "tier": 6,
+      "outputByte": "0x06"
+    },
+    {
+      "inputByte": "0x1f",
+      "amountBucket": 3,
+      "daysBucket": 3,
+      "buyerStatus": 1,
+      "tier": 7,
+      "outputByte": "0x07"
+    },
+    {
+      "inputByte": "0x20",
+      "amountBucket": 0,
+      "daysBucket": 0,
+      "buyerStatus": 2,
+      "tier": 2,
+      "outputByte": "0x02"
+    },
+    {
+      "inputByte": "0x21",
+      "amountBucket": 1,
+      "daysBucket": 0,
+      "buyerStatus": 2,
+      "tier": 3,
+      "outputByte": "0x03"
+    },
+    {
+      "inputByte": "0x22",
+      "amountBucket": 2,
+      "daysBucket": 0,
+      "buyerStatus": 2,
+      "tier": 4,
+      "outputByte": "0x04"
+    },
+    {
+      "inputByte": "0x23",
+      "amountBucket": 3,
+      "daysBucket": 0,
+      "buyerStatus": 2,
+      "tier": 5,
+      "outputByte": "0x05"
+    },
+    {
+      "inputByte": "0x24",
+      "amountBucket": 0,
+      "daysBucket": 1,
+      "buyerStatus": 2,
+      "tier": 3,
+      "outputByte": "0x03"
+    },
+    {
+      "inputByte": "0x25",
+      "amountBucket": 1,
+      "daysBucket": 1,
+      "buyerStatus": 2,
+      "tier": 4,
+      "outputByte": "0x04"
+    },
+    {
+      "inputByte": "0x26",
+      "amountBucket": 2,
+      "daysBucket": 1,
+      "buyerStatus": 2,
+      "tier": 5,
+      "outputByte": "0x05"
+    },
+    {
+      "inputByte": "0x27",
+      "amountBucket": 3,
+      "daysBucket": 1,
+      "buyerStatus": 2,
+      "tier": 6,
+      "outputByte": "0x06"
+    },
+    {
+      "inputByte": "0x28",
+      "amountBucket": 0,
+      "daysBucket": 2,
+      "buyerStatus": 2,
+      "tier": 4,
+      "outputByte": "0x04"
+    },
+    {
+      "inputByte": "0x29",
+      "amountBucket": 1,
+      "daysBucket": 2,
+      "buyerStatus": 2,
+      "tier": 5,
+      "outputByte": "0x05"
+    },
+    {
+      "inputByte": "0x2a",
+      "amountBucket": 2,
+      "daysBucket": 2,
+      "buyerStatus": 2,
+      "tier": 6,
+      "outputByte": "0x06"
+    },
+    {
+      "inputByte": "0x2b",
+      "amountBucket": 3,
+      "daysBucket": 2,
+      "buyerStatus": 2,
+      "tier": 7,
+      "outputByte": "0x07"
+    },
+    {
+      "inputByte": "0x2c",
+      "amountBucket": 0,
+      "daysBucket": 3,
+      "buyerStatus": 2,
+      "tier": 5,
+      "outputByte": "0x05"
+    },
+    {
+      "inputByte": "0x2d",
+      "amountBucket": 1,
+      "daysBucket": 3,
+      "buyerStatus": 2,
+      "tier": 6,
+      "outputByte": "0x06"
+    },
+    {
+      "inputByte": "0x2e",
+      "amountBucket": 2,
+      "daysBucket": 3,
+      "buyerStatus": 2,
+      "tier": 7,
+      "outputByte": "0x07"
+    },
+    {
+      "inputByte": "0x2f",
+      "amountBucket": 3,
+      "daysBucket": 3,
+      "buyerStatus": 2,
+      "tier": 7,
+      "outputByte": "0x07"
+    },
+    {
+      "inputByte": "0x30",
+      "amountBucket": 0,
+      "daysBucket": 0,
+      "buyerStatus": 3,
+      "tier": 3,
+      "outputByte": "0x03"
+    },
+    {
+      "inputByte": "0x31",
+      "amountBucket": 1,
+      "daysBucket": 0,
+      "buyerStatus": 3,
+      "tier": 4,
+      "outputByte": "0x04"
+    },
+    {
+      "inputByte": "0x32",
+      "amountBucket": 2,
+      "daysBucket": 0,
+      "buyerStatus": 3,
+      "tier": 5,
+      "outputByte": "0x05"
+    },
+    {
+      "inputByte": "0x33",
+      "amountBucket": 3,
+      "daysBucket": 0,
+      "buyerStatus": 3,
+      "tier": 6,
+      "outputByte": "0x06"
+    },
+    {
+      "inputByte": "0x34",
+      "amountBucket": 0,
+      "daysBucket": 1,
+      "buyerStatus": 3,
+      "tier": 4,
+      "outputByte": "0x04"
+    },
+    {
+      "inputByte": "0x35",
+      "amountBucket": 1,
+      "daysBucket": 1,
+      "buyerStatus": 3,
+      "tier": 5,
+      "outputByte": "0x05"
+    },
+    {
+      "inputByte": "0x36",
+      "amountBucket": 2,
+      "daysBucket": 1,
+      "buyerStatus": 3,
+      "tier": 6,
+      "outputByte": "0x06"
+    },
+    {
+      "inputByte": "0x37",
+      "amountBucket": 3,
+      "daysBucket": 1,
+      "buyerStatus": 3,
+      "tier": 7,
+      "outputByte": "0x07"
+    },
+    {
+      "inputByte": "0x38",
+      "amountBucket": 0,
+      "daysBucket": 2,
+      "buyerStatus": 3,
+      "tier": 5,
+      "outputByte": "0x05"
+    },
+    {
+      "inputByte": "0x39",
+      "amountBucket": 1,
+      "daysBucket": 2,
+      "buyerStatus": 3,
+      "tier": 6,
+      "outputByte": "0x06"
+    },
+    {
+      "inputByte": "0x3a",
+      "amountBucket": 2,
+      "daysBucket": 2,
+      "buyerStatus": 3,
+      "tier": 7,
+      "outputByte": "0x07"
+    },
+    {
+      "inputByte": "0x3b",
+      "amountBucket": 3,
+      "daysBucket": 2,
+      "buyerStatus": 3,
+      "tier": 7,
+      "outputByte": "0x07"
+    },
+    {
+      "inputByte": "0x3c",
+      "amountBucket": 0,
+      "daysBucket": 3,
+      "buyerStatus": 3,
+      "tier": 6,
+      "outputByte": "0x06"
+    },
+    {
+      "inputByte": "0x3d",
+      "amountBucket": 1,
+      "daysBucket": 3,
+      "buyerStatus": 3,
+      "tier": 7,
+      "outputByte": "0x07"
+    },
+    {
+      "inputByte": "0x3e",
+      "amountBucket": 2,
+      "daysBucket": 3,
+      "buyerStatus": 3,
+      "tier": 7,
+      "outputByte": "0x07"
+    },
+    {
+      "inputByte": "0x3f",
+      "amountBucket": 3,
+      "daysBucket": 3,
+      "buyerStatus": 3,
+      "tier": 7,
+      "outputByte": "0x07"
+    }
+  ]
+}

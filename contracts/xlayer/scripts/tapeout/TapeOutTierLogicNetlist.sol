@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.24;
+
+/// @notice GENERATED FILE - do not edit by hand.
+/// Regenerate with: python3 scripts/tapeout/generate_tier_logic.py
+/// TAP-02 combinational circuit: nIn=6, nOut=3, nState=0.
+library TapeOutTierLogicNetlist {
+    string internal constant NAME = "Ledgerly TierLogic v1";
+    uint32 internal constant N_IN = 6;
+    uint32 internal constant N_OUT = 3;
+    uint32 internal constant GATE_COUNT = 30;
+    bytes32 internal constant NETLIST_SHA256 = 0x38ff1d22dbfa5865d60bff3d853b2a6f21f2b73a675af3759d94c0bfc515ce7a;
+
+    /// @dev NAND records: 0x00 a:u24 b:u24, big-endian indices.
+    bytes internal constant NETLIST =
+        hex"0000000200000400000002000008000000040000080000000900000a0000000b0000060000000b00000c0000000600000c0000000d00000e0000000800000c000000030000050000000300001100000005000011000000120000130000001400000700000014000015000000070000150000001600001700000011000015000000180000100000001a00001a0000001800001a0000001000001a0000001c00001d0000001900001b000000190000190000001e00001e0000000f00000f0000002200001f0000002100001f0000002000001a";
+
+    /// @dev Expected output byte for each 6-bit input (0x00..0x3f).
+    bytes internal constant EXPECTED =
+        hex"00010203010203040203040503040506010203040203040503040506040506070203040503040506040506070506070703040506040506070506070706070707";
+}

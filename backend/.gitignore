@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/*.json
+data/.lock
+uploads/*
+!uploads/.gitkeep
+.env
+.env.local
+MVP-DEPLOYMENT
